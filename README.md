@@ -54,6 +54,17 @@ Las páginas se generan con `python3 tools/build.py`. Para cambiar el menú, el 
 
 Las URLs son las mismas que las de la web actual (`/espana`, `/egipto`, `/sobre-nosotros`…) para no perder posicionamiento. Vercel y Netlify sirven `espana.html` como `/espana` automáticamente (`cleanUrls`).
 
+## Ver en local
+
+Desde la carpeta del proyecto, en el Terminal:
+
+```
+python3 tools/serve.py
+```
+
+Se abre `http://localhost:8000` en el navegador (Ctrl+C para parar). También vale `npx serve .`.
+No abras los `.html` con doble clic: las rutas (`/assets/…`, `/espana`) necesitan un servidor.
+
 ## Publicar
 
 - **Vercel:** importar el repositorio y desplegar (sin configuración extra; usa `vercel.json`).

@@ -68,23 +68,30 @@
     });
   }
 
-  /* Vídeos de fondo: se cargan al acercarse a la pantalla.
-     Con "reducir movimiento" activado se queda la imagen fija (poster). */
+  /* Vídeos de fondo: se cargan al acercarse a la pantalla y aparecen con un
+     fundido cuando empiezan a reproducirse. En móvil se usa la versión ligera.
+     Con "reducir movimiento" activado se queda una imagen fija. */
   var bgVideos = document.querySelectorAll("video[data-src]");
+  var small = window.matchMedia("(max-width: 700px)").matches;
   function loadVideo(v) {
     if (v.dataset.loaded) return;
     v.dataset.loaded = "1";
     var s = document.createElement("source");
-    s.src = v.dataset.src;
+    s.src = (small && v.dataset.srcSm) ? v.dataset.srcSm : v.dataset.src;
     s.type = "video/mp4";
     v.appendChild(s);
+    v.addEventListener("playing", function () { v.classList.add("is-playing"); });
     v.load();
     if (v.autoplay || v.hasAttribute("data-autoplay")) {
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
     }
   }
-  if (!reduce && "IntersectionObserver" in window) {
+  if (reduce) {
+    bgVideos.forEach(function (v) {
+      if (v.dataset.poster) { v.poster = v.dataset.poster; v.classList.add("is-playing"); }
+    });
+  } else if ("IntersectionObserver" in window) {
     var vio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         var v = en.target;
@@ -95,15 +102,42 @@
           v.pause();
         }
       });
-    }, { rootMargin: "200px 0px" });
+    }, { rootMargin: "300px 0px" });
     bgVideos.forEach(function (v) { vio.observe(v); });
-  } else if (!reduce) {
+  } else {
     bgVideos.forEach(loadVideo);
   }
   /* El vídeo con controles (no de fondo) se carga siempre, sin autoplay */
   document.querySelectorAll("video[data-src][controls]").forEach(function (v) {
     if (reduce) loadVideo(v);
   });
+
+  /* Inmersión: al bajar por la página el fondo se oscurece (de azul abismo a
+     casi negro) y el medidor lateral marca la profundidad, de 0 a 30 m. */
+  var depth = document.querySelector(".depth");
+  var depthMark = depth && depth.querySelector(".depth__mark");
+  var depthValue = depth && depth.querySelector(".depth__value");
+  var root = document.documentElement;
+  var MAX_M = 30;
+  var from = [16, 52, 72], to = [4, 12, 20]; /* #103448 → #040c14 */
+  var ticking = false;
+  function dive() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var t = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    var c = from.map(function (f, i) { return Math.round(f + (to[i] - f) * t); });
+    root.style.setProperty("--mar", "rgb(" + c.join(",") + ")");
+    if (depth) {
+      depth.classList.toggle("is-on", window.scrollY > 80);
+      depthMark.style.top = (t * 100) + "%";
+      depthValue.textContent = Math.round(t * MAX_M) + " m";
+    }
+  }
+  dive();
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(dive); }
+  }, { passive: true });
+  window.addEventListener("resize", dive);
 
   /* Aparición suave del contenido */
   var reveals = document.querySelectorAll(".reveal");

@@ -16,6 +16,9 @@ EMAIL = "info@immersebeyond.com"
 INSTAGRAM = "https://www.instagram.com/immersebeyond/"
 REEL = "https://www.instagram.com/reel/DXpWSZuMvn5/"
 OG_IMG = SITE + "/assets/img/og-immersebeyond.jpg"
+# Número de WhatsApp en formato internacional sin "+" ni espacios (p. ej. "34600000000").
+# Mientras esté vacío no se muestra el botón flotante de WhatsApp.
+WHATSAPP = ""
 
 
 # ---------------------------------------------------------------- medios
@@ -29,9 +32,31 @@ def Z(fname, w=1200):
     return f"https://assets.zyrosite.com/cdn-cgi/image/format=auto,w={w}/m7VDBbo2QNCzlV5Y/{fname}"
 
 
-def MK(vid):
-    """Vídeo libre de derechos de Mixkit (licencia gratuita, uso comercial)."""
-    return f"https://assets.mixkit.co/videos/{vid}/{vid}-720.mp4"
+# Vídeos reales de buceo de Pexels (licencia Pexels: uso comercial gratuito,
+# sin atribución obligatoria). Se eligieron solo grabaciones reales (no
+# generadas por IA), con buceadores siempre que fue posible. Cada vídeo
+# tiene una versión HD (1280×720) y otra ligera (640×360) para móvil.
+PEXELS = {
+    13949303: ("13949303-hd_1280_720_60fps", "13949303-sd_640_360_30fps"),  # buceadores descendiendo bajo el barco
+    11466213: ("11466213-hd_1280_720_25fps", "11466213-sd_640_360_25fps"),  # rocas y arena en aguas someras
+    14429580: ("14429580-hd_1280_720_60fps", "14429580-sd_640_360_30fps"),  # grupo de buceadores sobre el arrecife
+    12866253: ("12866253-hd_1280_720_60fps", "12866253-sd_640_360_30fps"),  # superficie del mar frente a la costa
+    16430486: ("16430486-hd_1280_720_30fps", "16430486-sd_640_360_30fps"),  # pareja de buceadores en el azul
+    15810119: ("15810119-hd_1280_720_60fps", "15810119-sd_640_360_30fps"),  # buceadores sobre fondo mediterráneo
+    16430488: ("16430488-hd_1280_720_30fps", "16430488-sd_640_360_30fps"),  # buceadora con su instructor
+    14285795: ("14285795-hd_1280_720_60fps", "14285795-sd_640_360_30fps"),  # descenso tranquilo en el azul
+    27263871: ("12105583_1280_720_25fps", "12105579_640_360_25fps"),        # Mar Rojo: buceador hacia un pecio
+    13548155: ("13548155-hd_1280_720_60fps", "13548155-sd_640_360_30fps"),  # fondo de arrecife con buceadores
+    18932577: ("18932577-hd_1280_720_60fps", "18932577-sd_640_360_30fps"),  # manta en Maldivas
+    3990829: ("3990829-hd_1280_720_30fps", "3990829-sd_640_360_30fps"),     # buceadores de cerca
+    13408629: ("13408629-hd_1280_720_25fps", "13408629-sd_640_360_25fps"),  # orilla a ras de agua
+}
+
+
+def PX(vid, size="hd"):
+    """URL de un vídeo de Pexels en HD ("hd") o en versión ligera ("sd")."""
+    f = PEXELS[vid][0 if size == "hd" else 1]
+    return f"https://videos.pexels.com/video-files/{vid}/{f}.mp4"
 
 
 MAR_CALMA = U("photo-1468581264429-2548ef9eb732")
@@ -53,10 +78,14 @@ FOTO = {
 }
 
 
-def bg_video(src, poster, first=False):
+def bg_video(vid, poster, first=False):
+    """Vídeo de fondo. Aparece con un fundido cuando empieza a reproducirse
+    (sin saltos desde una foto distinta). La foto (data-poster) solo se usa
+    si el usuario tiene activado «reducir movimiento»."""
     pre = "metadata" if first else "none"
-    return (f'<video class="scene__bg" muted loop playsinline preload="{pre}" '
-            f'poster="{poster}" data-src="{src}" data-autoplay aria-hidden="true" tabindex="-1"></video>')
+    return (f'<video class="scene__bg scene__bg--video" muted loop playsinline preload="{pre}" '
+            f'data-poster="{poster}" data-src="{PX(vid)}" data-src-sm="{PX(vid, "sd")}" '
+            f'data-autoplay aria-hidden="true" tabindex="-1"></video>')
 
 
 def bg_img(src, alt=""):
@@ -207,6 +236,23 @@ def header(path):
 </header>'''
 
 
+def depth_gauge(lang):
+    """Medidor de profundidad: al bajar por la página «buceamos» de 0 a 30 m."""
+    label = "Profundidad" if lang == "es" else "Depth"
+    return (f'<div class="depth" aria-hidden="true"><span class="depth__label">{label}</span>'
+            '<span class="depth__track"><span class="depth__mark"></span></span>'
+            '<span class="depth__value">0 m</span></div>')
+
+
+def whatsapp(lang):
+    if not WHATSAPP:
+        return ""
+    txt = "Escríbenos por WhatsApp" if lang == "es" else "Message us on WhatsApp"
+    return (f'<a class="wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" aria-label="{txt}">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>'
+            f'<span>{txt}</span></a>')
+
+
 def footer(lang="es"):
     t = T[lang]
     exp = "".join(f'<li><a href="{p}">{n}</a></li>' for p, n in EXPERIENCIAS[lang][1:])
@@ -294,7 +340,7 @@ def page(path, title, desc, body, extra_ld=None, crumbs=None, noindex=False, og_
 <meta name="description" content="{desc}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{canon}">
-{alt_links}<meta name="theme-color" content="#0b2447">
+{alt_links}<meta name="theme-color" content="#0a1e2e">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/favicon-512.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -314,8 +360,8 @@ def page(path, title, desc, body, extra_ld=None, crumbs=None, noindex=False, og_
 <meta name="twitter:image" content="{OG_IMG}">
 <meta name="twitter:image:alt" content="{t["og_alt"]}">
 <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://assets.mixkit.co" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://videos.pexels.com" crossorigin>
 <link rel="stylesheet" href="/assets/css/styles.css">
 <link rel="stylesheet" href="/assets/selba/selba-sello.css">
 <script type="application/ld+json">
@@ -328,6 +374,8 @@ def page(path, title, desc, body, extra_ld=None, crumbs=None, noindex=False, og_
 {body}
 </main>
 {footer(lang)}
+{depth_gauge(lang)}
+{whatsapp(lang)}
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
@@ -344,7 +392,7 @@ def add(path, fname, title, desc, body, **kw):
 # ================================================================ INICIO
 home = f'''
 <section class="scene scene--hero scene--light">
-  {bg_video(MK(35659), MAR_CALMA, first=True)}
+  {bg_video(13949303, MAR_CALMA, first=True)}
   <div class="scene__inner">
     <img class="hero-logo" src="/assets/img/logo-immersebeyond-blanco.png" alt="" width="600" height="297">
     <h1 class="hero-title">Buceo en la Costa Brava, cursos de buceo y viajes de buceo con sentido</h1>
@@ -357,8 +405,19 @@ home = f'''
   <span class="scroll-cue" aria-hidden="true"></span>
 </section>
 
+<section class="band band--trust" aria-label="Por qué bucear con ImmerseBeyond">
+  <div class="wrap">
+    <ul class="trust reveal">
+      <li><strong>PADI Course Director</strong><span>El nivel más alto de instructor PADI</span></li>
+      <li><strong>De bautizo a instructor</strong><span>Toda la formación en un mismo lugar</span></li>
+      <li><strong>Tossa de Mar</strong><span>Salidas de mayo a septiembre</span></li>
+      <li><strong>Mar Rojo y Maldivas</strong><span>Viajes de buceo en grupo</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="scene scene--tall">
-  {bg_video(MK(1164), OLAS)}
+  {bg_video(11466213, OLAS)}
   <div class="scene__inner scene__inner--narrow reveal">
     <h2>Más allá de la superficie...</h2>
     <p class="lead">Un proyecto pionero que explora distintas formas de vivir para recuperar el sentido de pertenencia a uno mismo y al mundo.</p>
@@ -415,8 +474,19 @@ home = f'''
   </div>
 </section>
 
+<section class="band band--gift" aria-labelledby="regalo-titulo">
+  <div class="wrap gift reveal">
+    <div>
+      <span class="kicker">Tarjeta regalo</span>
+      <h2 id="regalo-titulo">Regala una inmersión</h2>
+      <p class="lead">Un bautizo, una salida o un curso para alguien que quiere ver lo que hay bajo la superficie.</p>
+    </div>
+    <a class="btn btn--solid" href="/contacto">Pedir tarjeta regalo</a>
+  </div>
+</section>
+
 <section class="scene scene--tall">
-  {bg_video(MK(44976), BANCO_PECES)}
+  {bg_video(14429580, BANCO_PECES)}
   <div class="scene__inner scene__inner--narrow reveal">
     <h2>Sumérgete en la realidad...</h2>
     <p class="lead">Entendemos que existen tantas realidades como seres que la habitan.</p>
@@ -432,7 +502,7 @@ add("/", "index.html", "Buceo en Costa Brava y viajes de buceo · ImmerseBeyond"
 # ================================================================ REALIDAD
 realidad = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(4466), OLAS, first=True)}
+  {bg_video(12866253, OLAS, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">ImmerseBeyond</span>
     <h1>Realidad</h1>
@@ -468,7 +538,7 @@ add("/realidad", "realidad.html", "Realidad: buceo para habitar tu vida · Immer
 # ================================================================ EXPERIENCIAS
 exper = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(12816), ARRECIFE, first=True)}
+  {bg_video(16430486, ARRECIFE, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Buceo, naturaleza y cultura</span>
     <h1>Experiencias de realidad</h1>
@@ -564,7 +634,7 @@ def faq_ld(items):
 
 espana = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(1954), MAR_CALMA, first=True)}
+  {bg_video(15810119, MAR_CALMA, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Tossa de Mar · Costa Brava</span>
     <h1>Salidas de buceo en Tossa de Mar</h1>
@@ -608,7 +678,7 @@ course_ld = [{"@type": "Course", "name": f"Formación de buceo: {n}", "descripti
               "provider": {"@id": SITE + "/#organizacion"}} for n, d in cursos]
 formaciones = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(32286), OLAS, first=True)}
+  {bg_video(16430488, OLAS, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Cursos PADI</span>
     <h1>Formaciones de buceo</h1>
@@ -658,7 +728,7 @@ faq_pv = [
 ]
 pv = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(1280), MAR_CALMA, first=True)}
+  {bg_video(14285795, MAR_CALMA, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Bautizo de buceo · Primera vez</span>
     <h1>Respira, flota, siente.</h1>
@@ -731,7 +801,7 @@ viaje_ld = {"@type": "TouristTrip", "name": "Mar Rojo — Las Joyas del Sur (vid
             "provider": {"@id": SITE + "/#organizacion"}}
 egipto = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(44868), ARRECIFE, first=True)}
+  {bg_video(27263871, ARRECIFE, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Egipto · Mar Rojo</span>
     <h1>Las Joyas del Sur</h1>
@@ -773,7 +843,7 @@ egipto = f'''
   </div>
 </section>
 <section class="scene">
-  {bg_video(MK(4406), OLAS)}
+  {bg_video(13548155, OLAS)}
   <div class="scene__inner scene__inner--narrow reveal">
     <h2>Compromiso con el lugar que visitamos</h2>
     <p>Durante todo el viaje se pondrá en valor la importancia de buenas prácticas tanto dentro como fuera del agua, tratando de aportar otra visión del ecosistema que visitamos y entender las circunstancias del lugar.</p>
@@ -789,7 +859,7 @@ add("/egipto", "egipto.html", "Viaje de buceo al Mar Rojo en vida a bordo · Imm
 # ================================================================ MALDIVAS
 maldivas = f'''
 <section class="scene scene--hero scene--light">
-  {bg_video(MK(44392), PLAYA_MALDIVAS, first=True)}
+  {bg_video(18932577, PLAYA_MALDIVAS, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Maldivas · Omadhoo</span>
     <h1>Vida en isla local</h1>
@@ -857,7 +927,7 @@ add("/maldivas", "maldivas.html", "Maldivas en isla local: buceo y snorkel · Im
 # ================================================================ SOBRE NOSOTROS
 sobre = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(4291), BANCO_PECES, first=True)}
+  {bg_video(3990829, BANCO_PECES, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Un viaje de realidad, la tuya</span>
     <h1>Sobre nosotros</h1>
@@ -893,7 +963,7 @@ sobre = f'''
   <div class="wrap">
     <div class="media">
       <div class="media__video reveal">
-        <video controls playsinline preload="none" poster="{Z('img_0687-ALp20NnaV2i0z7Ka.jpg', 1200)}" data-src="{MK(12816)}" aria-label="Vídeo: inmersión a través de un arrecife de coral">
+        <video controls playsinline preload="none" poster="{Z('img_0687-ALp20NnaV2i0z7Ka.jpg', 1200)}" data-src="{PX(13548155)}" aria-label="Vídeo: inmersión a través de un arrecife de coral">
           <track kind="captions" srclang="es" label="Sin diálogo" src="/assets/video/sin-dialogo.vtt" default>
         </video>
       </div>
@@ -957,7 +1027,7 @@ sobre = f'''
 </section>
 
 <section class="scene">
-  {bg_video(MK(4465), BANCO_PECES)}
+  {bg_video(14429580, BANCO_PECES)}
   <div class="scene__inner scene__inner--narrow reveal">
     <h2>Método transformación inmersiva</h2>
     <p class="lead">Inmersión · Conexión · Transformación</p>
@@ -978,7 +1048,7 @@ add("/sobre-nosotros", "sobre-nosotros.html", "Quiénes somos · ImmerseBeyond, 
 # ================================================================ CONTACTO
 contacto = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(186), OLAS, first=True)}
+  {bg_video(13408629, OLAS, first=True)}
   <div class="scene__inner">
     <span class="kicker">Reserva o haz una consulta ahora</span>
     <h1>Contacto y reservas</h1>
@@ -1097,7 +1167,7 @@ legal("/condiciones-de-reserva", "condiciones-de-reserva.html", "Condiciones de 
 
 home_en = f'''
 <section class="scene scene--hero scene--light">
-  {bg_video(MK(35659), MAR_CALMA, first=True)}
+  {bg_video(13949303, MAR_CALMA, first=True)}
   <div class="scene__inner">
     <img class="hero-logo" src="/assets/img/logo-immersebeyond-blanco.png" alt="" width="600" height="297">
     <h1 class="hero-title">Scuba diving on the Costa Brava, diving courses and meaningful dive trips</h1>
@@ -1110,8 +1180,19 @@ home_en = f'''
   <span class="scroll-cue" aria-hidden="true"></span>
 </section>
 
+<section class="band band--trust" aria-label="Why dive with ImmerseBeyond">
+  <div class="wrap">
+    <ul class="trust reveal">
+      <li><strong>PADI Course Director</strong><span>The highest PADI instructor rating</span></li>
+      <li><strong>From first dive to instructor</strong><span>All your training in one place</span></li>
+      <li><strong>Tossa de Mar</strong><span>Dive trips from May to September</span></li>
+      <li><strong>Red Sea and Maldives</strong><span>Group dive trips</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="scene scene--tall">
-  {bg_video(MK(1164), OLAS)}
+  {bg_video(11466213, OLAS)}
   <div class="scene__inner scene__inner--narrow reveal">
     <h2>Beyond the surface...</h2>
     <p class="lead">A pioneering project that explores different ways of living to recover a sense of belonging to ourselves and to the world.</p>
@@ -1168,8 +1249,19 @@ home_en = f'''
   </div>
 </section>
 
+<section class="band band--gift" aria-labelledby="gift-title">
+  <div class="wrap gift reveal">
+    <div>
+      <span class="kicker">Gift card</span>
+      <h2 id="gift-title">Give the gift of a dive</h2>
+      <p class="lead">A first dive, a dive trip or a course for someone who wants to see what lies beneath the surface.</p>
+    </div>
+    <a class="btn btn--solid" href="/en/contact">Ask for a gift card</a>
+  </div>
+</section>
+
 <section class="scene scene--tall">
-  {bg_video(MK(44976), BANCO_PECES)}
+  {bg_video(14429580, BANCO_PECES)}
   <div class="scene__inner scene__inner--narrow reveal">
     <h2>Immerse yourself in reality...</h2>
     <p class="lead">We understand that there are as many realities as there are beings who inhabit them.</p>
@@ -1184,7 +1276,7 @@ add("/en", "en/index.html", "Scuba diving Costa Brava & dive trips · ImmerseBey
 
 reality_en = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(4466), OLAS, first=True)}
+  {bg_video(12866253, OLAS, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">ImmerseBeyond</span>
     <h1>Reality</h1>
@@ -1219,7 +1311,7 @@ add("/en/reality", "en/reality.html", "Reality: diving to inhabit your life · I
 
 exper_en = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(12816), ARRECIFE, first=True)}
+  {bg_video(16430486, ARRECIFE, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Diving, nature and culture</span>
     <h1>Reality experiences</h1>
@@ -1302,7 +1394,7 @@ faq_tossa_en = [
 ]
 tossa_en = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(1954), MAR_CALMA, first=True)}
+  {bg_video(15810119, MAR_CALMA, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Tossa de Mar · Costa Brava</span>
     <h1>Diving trips in Tossa de Mar</h1>
@@ -1343,7 +1435,7 @@ courses_en = [
 ]
 courses_en_html = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(32286), OLAS, first=True)}
+  {bg_video(16430488, OLAS, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">PADI courses</span>
     <h1>Diving courses</h1>
@@ -1393,7 +1485,7 @@ faq_first_en = [
 ]
 first_en = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(1280), MAR_CALMA, first=True)}
+  {bg_video(14285795, MAR_CALMA, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Try scuba diving · First time</span>
     <h1>Breathe, float, feel.</h1>
@@ -1458,7 +1550,7 @@ species_en = [("Turtle", "Hawksbill, green..."), ("Dolphin", "Spinner dolphin"),
               ("Spotted eagle ray", "Aetobatus narinari"), ("Coral reefs", "Hard and soft coral")]
 redsea_en = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(44868), ARRECIFE, first=True)}
+  {bg_video(27263871, ARRECIFE, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Egypt · Red Sea</span>
     <h1>The Southern Jewels</h1>
@@ -1500,7 +1592,7 @@ redsea_en = f'''
   </div>
 </section>
 <section class="scene">
-  {bg_video(MK(4406), OLAS)}
+  {bg_video(13548155, OLAS)}
   <div class="scene__inner scene__inner--narrow reveal">
     <h2>Commitment to the places we visit</h2>
     <p>Throughout the trip we will highlight the importance of good practice both in and out of the water, offering another view of the ecosystem we visit and trying to understand local circumstances.</p>
@@ -1518,7 +1610,7 @@ add("/en/red-sea", "en/red-sea.html", "Red Sea liveaboard dive trip · ImmerseBe
 
 maldives_en = f'''
 <section class="scene scene--hero scene--light">
-  {bg_video(MK(44392), PLAYA_MALDIVAS, first=True)}
+  {bg_video(18932577, PLAYA_MALDIVAS, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">Maldives · Omadhoo</span>
     <h1>Local island life</h1>
@@ -1585,7 +1677,7 @@ add("/en/maldives", "en/maldives.html", "Maldives local island: diving & snorkel
 
 about_en = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(4291), BANCO_PECES, first=True)}
+  {bg_video(3990829, BANCO_PECES, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <span class="kicker">A journey into reality, yours</span>
     <h1>About us</h1>
@@ -1621,7 +1713,7 @@ about_en = f'''
   <div class="wrap">
     <div class="media">
       <div class="media__video reveal">
-        <video controls playsinline preload="none" poster="{Z('img_0687-ALp20NnaV2i0z7Ka.jpg', 1200)}" data-src="{MK(12816)}" aria-label="Video: a dive through a coral reef">
+        <video controls playsinline preload="none" poster="{Z('img_0687-ALp20NnaV2i0z7Ka.jpg', 1200)}" data-src="{PX(13548155)}" aria-label="Video: a dive through a coral reef">
           <track kind="captions" srclang="en" label="No dialogue" src="/assets/video/no-dialogue.vtt" default>
         </video>
       </div>
@@ -1685,7 +1777,7 @@ about_en = f'''
 </section>
 
 <section class="scene">
-  {bg_video(MK(4465), BANCO_PECES)}
+  {bg_video(14429580, BANCO_PECES)}
   <div class="scene__inner scene__inner--narrow reveal">
     <h2>The immersive transformation method</h2>
     <p class="lead">Immersion · Connection · Transformation</p>
@@ -1705,7 +1797,7 @@ add("/en/about-us", "en/about-us.html", "About us · ImmerseBeyond, diving with 
 
 contact_en = f'''
 <section class="scene scene--hero">
-  {bg_video(MK(186), OLAS, first=True)}
+  {bg_video(13408629, OLAS, first=True)}
   <div class="scene__inner">
     <span class="kicker">Book or ask us a question now</span>
     <h1>Contact and bookings</h1>
@@ -1824,7 +1916,7 @@ legal_en("/en/booking-conditions", "en/booking-conditions.html", "Booking condit
 add("/404", "404.html", "Página no encontrada · ImmerseBeyond",
     "La página que buscas no existe o se ha movido.", f'''
 <section class="scene scene--hero">
-  {bg_video(MK(1164), OLAS, first=True)}
+  {bg_video(11466213, OLAS, first=True)}
   <div class="scene__inner scene__inner--narrow">
     <h1>Esta página se ha perdido en el azul</h1>
     <p class="lead">Puede que se haya movido o que ya no exista.</p>

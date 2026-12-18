@@ -48,6 +48,26 @@
     });
   });
 
+  /* Selector de idioma */
+  var lang = document.querySelector(".lang");
+  if (lang) {
+    var lb = lang.querySelector(".lang__btn");
+    lb.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = lang.classList.toggle("is-open");
+      lb.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!lang.contains(e.target)) { lang.classList.remove("is-open"); lb.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && lang.classList.contains("is-open")) { lang.classList.remove("is-open"); lb.setAttribute("aria-expanded", "false"); lb.focus(); }
+    });
+    lang.querySelectorAll("a[data-lang]").forEach(function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("ib-lang", a.dataset.lang); } catch (err) {} });
+    });
+  }
+
   /* Vídeos de fondo: se cargan al acercarse a la pantalla.
      Con "reducir movimiento" activado se queda la imagen fija (poster). */
   var bgVideos = document.querySelectorAll("video[data-src]");
@@ -108,15 +128,18 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       var d = new FormData(form);
-      var body = "Nombre: " + d.get("nombre") + "\n" +
+      var en = form.dataset.lang === "en";
+      var body = (en ? "Name: " : "Nombre: ") + d.get("nombre") + "\n" +
         "Email: " + d.get("email") + "\n" +
-        "Teléfono: " + (d.get("telefono") || "-") + "\n" +
-        "Tipo de reserva/consulta: " + d.get("tipo") + "\n\n" + d.get("mensaje");
+        (en ? "Phone: " : "Teléfono: ") + (d.get("telefono") || "-") + "\n" +
+        (en ? "Type of booking/enquiry: " : "Tipo de reserva/consulta: ") + d.get("tipo") + "\n\n" + d.get("mensaje");
       window.location.href = "mailto:info@immersebeyond.com?subject=" +
-        encodeURIComponent("Reserva/consulta web: " + d.get("tipo")) +
+        encodeURIComponent((en ? "Website booking/enquiry: " : "Reserva/consulta web: ") + d.get("tipo")) +
         "&body=" + encodeURIComponent(body);
       var st = form.querySelector(".form__status");
-      if (st) st.textContent = "Se ha abierto tu programa de correo con la consulta preparada. Si no se abre, escríbenos a info@immersebeyond.com.";
+      if (st) st.textContent = en
+        ? "Your email app has opened with the enquiry ready. If it didn’t, write to info@immersebeyond.com."
+        : "Se ha abierto tu programa de correo con la consulta preparada. Si no se abre, escríbenos a info@immersebeyond.com.";
     });
   }
 })();

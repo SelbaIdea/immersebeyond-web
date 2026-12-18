@@ -95,7 +95,16 @@
     <a class="header__logo" href="/" aria-label="ImmerseBeyond, ir al inicio">
       <img src="/assets/img/logo-immersebeyond-blanco.png" alt="ImmerseBeyond" width="600" height="297">
     </a>
-    <div class="header__cta"><a class="btn btn--solid btn--sm" href="/contacto">Reserva ya</a></div>
+    <div class="header__cta">
+      <div class="lang">
+        <button class="lang__btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="Idioma: Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span>ES</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg></button>
+        <ul class="lang__list" id="lang-list">
+          <li><a href="/404" hreflang="es" lang="es" data-lang="es" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span>Español</span></a></li>
+          <li><a href="/en" hreflang="en" lang="en" data-lang="en"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk-c"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-c)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a></li>
+        </ul>
+      </div>
+      <a class="btn btn--solid btn--sm" href="/contacto">Reserva ya</a>
+    </div>
   </div>
 </header>
 <main id="contenido">

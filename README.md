@@ -28,6 +28,12 @@ Es una web estática (HTML + CSS + JS sin dependencias). Se puede publicar en Ve
 | Sitemap con 25 URLs (incluida basura) | `sitemap.xml` limpio con 14 páginas reales y prioridades |
 | Selector de idioma con un solo idioma | Eliminado |
 
+### Versión en inglés
+- Selector de idioma arriba a la derecha (bandera + flecha, como en la web original). Al elegir *English* se carga la misma página en inglés y toda la navegación sigue en inglés; al volver a *Español*, igual.
+- Las páginas en inglés están en `/en/` con URLs propias en inglés (`/en/tossa-de-mar`, `/en/diving-courses`, `/en/red-sea`…), con su propio título, descripción y datos estructurados.
+- Cada página enlaza a su versión en el otro idioma con `hreflang` (y `x-default` en español), también en `sitemap.xml`, para que Google muestre a cada visitante la versión de su idioma.
+- Los textos legales en inglés llevan una nota indicando que, en caso de discrepancia, prevalece la versión en español.
+
 ### Otros
 - Tipografía Poppins alojada en la propia web (sin Google Fonts → sin cookies ni transferencias de IP a terceros).
 - Menú accesible (teclado, `aria-expanded`, Esc para cerrar) y menú móvil.
@@ -41,6 +47,7 @@ index.html, realidad.html, experiencias-de-realidad.html, primera-vez.html,
 espana.html, formaciones.html, egipto.html, maldivas.html, sobre-nosotros.html,
 contacto.html, aviso-legal.html, politica-de-privacidad.html,
 politica-de-cookies.html, condiciones-de-reserva.html, 404.html
+en/                        las mismas páginas en inglés
 assets/css/styles.css      estilos
 assets/js/main.js          menú, vídeos, animaciones y formulario
 assets/fonts/              Poppins (woff2)
@@ -75,10 +82,11 @@ No abras los `.html` con doble clic: las rutas (`/assets/…`, `/espana`) necesi
 
 1. **Vídeos:** ahora son vídeos libres de derechos de [Mixkit](https://mixkit.co/license/) enlazados desde su CDN. Lo ideal es sustituirlos por grabaciones propias de Román (y alojarlos en el repositorio o en un CDN propio). En «Quién hay detrás» conviene poner un vídeo suyo real.
 2. **Fotos:** las fotos propias de ImmerseBeyond se cargan desde el CDN actual de Hostinger (`assets.zyrosite.com`). Si se da de baja Hostinger hay que descargarlas y guardarlas en `assets/img/`. Las fotos de Unsplash son las mismas que usa la web actual.
-3. **Textos nuevos:** las secciones «Bucear en la Costa Brava», «Cómo es una salida» y las preguntas frecuentes de `/espana` son nuevas. Revisar que encajan con cómo trabaja Román. Añadir precios orientativos y nombres de puntos de inmersión si es posible.
-4. **Mar Rojo:** la web actual indica «12 al 19 de septiembre» y «Año 2027 (consultar)». Confirmar las fechas exactas.
-5. **Páginas no migradas:** `/raja-ampat`, `/mapa-de-realidades` y `/aliados` están en el sitemap actual pero no se han incluido. `/mar-rojo-resort` tampoco. Decidir si se migran o se redirigen.
-6. **Sorteo 2026:** sus bases legales se han retirado (el sorteo terminó el 06/05/2026). Si se quieren conservar, recuperar la página y marcarla como `noindex`.
-7. **Formulario:** en Netlify funciona solo. En otro hosting, poner en el `action` del formulario un servicio como Formspree; sin `action`, abre el correo del usuario con la consulta ya escrita.
-8. **Política de cookies:** se ha copiado tal cual. Menciona Google Analytics y YouTube, que esta versión no usa. Si se añade analítica, hará falta un banner de consentimiento.
-9. **SEO local:** crear el Perfil de Empresa de Google y dar de alta el dominio en Google Search Console tras publicar.
+3. **Traducción al inglés:** revisarla con Román (sobre todo su historia personal en *About us*), por si quiere matizar algo.
+4. **Textos nuevos:** las secciones «Bucear en la Costa Brava», «Cómo es una salida» y las preguntas frecuentes de `/espana` son nuevas. Revisar que encajan con cómo trabaja Román. Añadir precios orientativos y nombres de puntos de inmersión si es posible.
+5. **Mar Rojo:** la web actual indica «12 al 19 de septiembre» y «Año 2027 (consultar)». Confirmar las fechas exactas.
+6. **Páginas no migradas:** `/raja-ampat`, `/mapa-de-realidades` y `/aliados` están en el sitemap actual pero no se han incluido. `/mar-rojo-resort` tampoco. Decidir si se migran o se redirigen.
+7. **Sorteo 2026:** sus bases legales se han retirado (el sorteo terminó el 06/05/2026). Si se quieren conservar, recuperar la página y marcarla como `noindex`.
+8. **Formulario:** en Netlify funciona solo. En otro hosting, poner en el `action` del formulario un servicio como Formspree; sin `action`, abre el correo del usuario con la consulta ya escrita.
+9. **Política de cookies:** se ha copiado tal cual. Menciona Google Analytics y YouTube, que esta versión no usa. Si se añade analítica, hará falta un banner de consentimiento.
+10. **SEO local:** crear el Perfil de Empresa de Google y dar de alta el dominio en Google Search Console tras publicar.

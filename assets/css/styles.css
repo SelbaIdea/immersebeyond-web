@@ -64,8 +64,19 @@ strong{font-weight:700}
 .menu-btn{display:none;background:none;border:0;color:inherit;cursor:pointer;padding:.5rem;margin-left:-.5rem}
 .menu-btn svg{width:26px;height:26px}
 
+/* Selector de idioma (como el de la web original: bandera + flecha) */
+.lang{position:relative}
+.lang__btn{display:flex;align-items:center;gap:.45rem;background:none;border:0;color:inherit;font:inherit;font-size:.8rem;font-weight:600;letter-spacing:.12em;cursor:pointer;padding:.4rem .3rem}
+.lang__btn svg:first-child,.lang__list svg{width:22px;height:15px;border-radius:2px;flex:0 0 22px}
+.lang__btn svg:last-child{width:10px;height:10px;transition:transform .2s}
+.lang.is-open .lang__btn svg:last-child{transform:rotate(180deg)}
+.lang__list{list-style:none;margin:0;padding:.4rem 0;position:absolute;right:0;top:calc(100% + .5rem);min-width:160px;background:rgba(11,36,71,.96);backdrop-filter:blur(8px);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .2s}
+.lang.is-open .lang__list{opacity:1;visibility:visible;transform:none}
+.lang__list a{display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem;font-size:.9rem;text-decoration:none}
+.lang__list a:hover,.lang__list a[aria-current]{background:rgba(255,255,255,.1)}
+
 /* ---------- Botones ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.9rem;border-radius:var(--radio);font-size:.82rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s;font-family:inherit}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.9rem;border-radius:var(--radio);font-size:.82rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s;font-family:inherit}
 .btn:hover{transform:translateY(-1px)}
 .btn--solid{background:var(--boton);color:var(--blanco)}
 .btn--solid:hover{background:#244f8c}
@@ -216,7 +227,11 @@ strong{font-weight:700}
 }
 @media (max-width:520px){
   .gallery{grid-template-columns:1fr}
-  .header__cta .btn{font-size:.7rem}
+  .header__cta .btn{font-size:.62rem;padding:.45rem .75rem;letter-spacing:.08em}
+  .header__cta{gap:.3rem}
+  .lang__btn span{display:none}
+  .header__bar{gap:.4rem;padding:0 .8rem}
+  .header__logo img{height:28px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}

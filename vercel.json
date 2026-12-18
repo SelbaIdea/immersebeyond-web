@@ -1,0 +1,52 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/experiencias-de-realidad-copy",
+      "destination": "/experiencias-de-realidad",
+      "permanent": true
+    },
+    {
+      "source": "/a-blog-post-copy-zR18sT",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/a-blog-post-copy-znJ1IV",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/newBlogPost-zCEESd",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/newBlogPost-z_pUIE",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pildoras-de-conocimiento",
+      "destination": "/sobre-nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/sorteo-2026",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

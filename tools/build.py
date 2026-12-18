@@ -33,6 +33,7 @@ def Z(fname, w=1200):
 
 
 # Vídeos reales de buceo de Pexels (licencia Pexels: uso comercial gratuito,
+# un tercer valor opcional corrige el color de ese vídeo en el CSS;
 # sin atribución obligatoria). Se eligieron solo grabaciones reales (no
 # generadas por IA), con buceadores siempre que fue posible. Cada vídeo
 # tiene una versión HD (1280×720) y otra ligera (640×360) para móvil.
@@ -41,11 +42,11 @@ PEXELS = {
     11466213: ("11466213-hd_1280_720_25fps", "11466213-sd_640_360_25fps"),  # rocas y arena en aguas someras
     14429580: ("14429580-hd_1280_720_60fps", "14429580-sd_640_360_30fps"),  # grupo de buceadores sobre el arrecife
     12866253: ("12866253-hd_1280_720_60fps", "12866253-sd_640_360_30fps"),  # superficie del mar frente a la costa
-    16430486: ("16430486-hd_1280_720_30fps", "16430486-sd_640_360_30fps"),  # pareja de buceadores en el azul
+    16430486: ("16430486-hd_1280_720_30fps", "16430486-sd_640_360_30fps", "violeta"),  # pareja de buceadores en el azul
     15810119: ("15810119-hd_1280_720_60fps", "15810119-sd_640_360_30fps"),  # buceadores sobre fondo mediterráneo
-    16430488: ("16430488-hd_1280_720_30fps", "16430488-sd_640_360_30fps"),  # buceadora con su instructor
+    16430488: ("16430488-hd_1280_720_30fps", "16430488-sd_640_360_30fps", "violeta"),  # buceadora con su instructor
     14285795: ("14285795-hd_1280_720_60fps", "14285795-sd_640_360_30fps"),  # descenso tranquilo en el azul
-    27263871: ("12105583_1280_720_25fps", "12105579_640_360_25fps"),        # Mar Rojo: buceador hacia un pecio
+    27263871: ("12105583_1280_720_25fps", "12105579_640_360_25fps", "violeta"),        # Mar Rojo: buceador hacia un pecio
     13548155: ("13548155-hd_1280_720_60fps", "13548155-sd_640_360_30fps"),  # fondo de arrecife con buceadores
     18932577: ("18932577-hd_1280_720_60fps", "18932577-sd_640_360_30fps"),  # manta en Maldivas
     3990829: ("3990829-hd_1280_720_30fps", "3990829-sd_640_360_30fps"),     # buceadores de cerca
@@ -83,7 +84,8 @@ def bg_video(vid, poster, first=False):
     (sin saltos desde una foto distinta). La foto (data-poster) solo se usa
     si el usuario tiene activado «reducir movimiento»."""
     pre = "metadata" if first else "none"
-    return (f'<video class="scene__bg scene__bg--video" muted loop playsinline preload="{pre}" '
+    tono = f" scene__bg--{PEXELS[vid][2]}" if len(PEXELS[vid]) > 2 else ""
+    return (f'<video class="scene__bg scene__bg--video{tono}" muted loop playsinline preload="{pre}" '
             f'data-poster="{poster}" data-src="{PX(vid)}" data-src-sm="{PX(vid, "sd")}" '
             f'data-autoplay aria-hidden="true" tabindex="-1"></video>')
 

@@ -102,11 +102,14 @@ strong{font-weight:600}
    común (::before). Los bordes superior e inferior se funden con el fondo
    (máscara), así no hay cortes entre una sección y la siguiente. */
 .scene__bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.06) brightness(.9);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
-.scene--hero .scene__bg{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%)}
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%)}
+.scene::before,.scene::after{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%)}
+.scene--hero .scene__bg,.scene--hero::before,.scene--hero::after{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%)}
 .scene__bg--video{opacity:0;transform:scale(1.06);transition:opacity 1.8s ease,transform 14s ease-out}
 .scene__bg--video.is-playing{opacity:1;transform:scale(1)}
-.scene::before{content:"";position:absolute;inset:0;z-index:-2;background:#0b3446;mix-blend-mode:color;opacity:.38;pointer-events:none}
+.scene::before{content:"";position:absolute;inset:0;z-index:-2;background:#0b3446;mix-blend-mode:color;opacity:.5;pointer-events:none}
+/* Vídeos con dominante violeta (Mar Rojo, Taiwán): se llevan al mismo azul petróleo */
+.scene__bg--violeta{filter:hue-rotate(-28deg) saturate(.55) contrast(1.06) brightness(.95)}
 .scene::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,rgba(10,30,46,.2) 0%,rgba(10,30,46,.55) 70%),linear-gradient(180deg,rgba(10,30,46,.25),rgba(10,30,46,.5));pointer-events:none}
 .scene--light::after{background:radial-gradient(ellipse at 50% 45%,rgba(10,30,46,.05) 0%,rgba(10,30,46,.4) 75%)}
 .scene--deep::after{background:linear-gradient(180deg,rgba(10,30,46,.7),rgba(10,30,46,.82))}
@@ -115,7 +118,7 @@ strong{font-weight:600}
 .scene__inner--left{text-align:left}
 .hero-title{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(.95rem,1.8vw,1.15rem);font-weight:500;letter-spacing:.18em;text-transform:uppercase;max-width:760px;margin:0 auto 1.4rem;line-height:1.6}
 .hero-logo{width:min(440px,78vw);height:auto;margin:0 auto 1.4rem}
-.kicker{display:block;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--turquesa);margin-bottom:1rem;text-shadow:none}
+.kicker{display:block;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:#6fd0e6;margin-bottom:1rem;text-shadow:none}
 .scene .kicker{color:var(--espuma)}
 .lead{font-size:clamp(1.1rem,2.2vw,1.4rem);font-weight:300;max-width:860px;margin:0 auto 1em}
 .scroll-cue{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:14px}

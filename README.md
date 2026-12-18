@@ -7,6 +7,13 @@ Es una web estática (HTML + CSS + JS sin dependencias). Se puede publicar en Ve
 
 ## Qué cambia respecto a la web actual
 
+### Estética «inmersión» (diciembre 2026)
+- Paleta: azul abismo `#0a1e2e`, turquesa de marca `#0e96b8`, acento arena `#e9c46a` en los botones principales.
+- Titulares en **Fraunces** (serif, alojada en `assets/fonts/`, licencia OFL) y texto en Poppins.
+- Al bajar por la página el fondo se oscurece y un medidor lateral marca la profundidad (0 a 30 m).
+- Bloque de confianza (PADI Course Director, de bautizo a instructor, Tossa, Mar Rojo y Maldivas) y bloque «Regala una inmersión» en la home.
+- Botón flotante de WhatsApp preparado: se activa al rellenar `WHATSAPP` en `tools/build.py`.
+
 ### Vídeo real de mar y buceo
 - Todas las cabeceras llevan **vídeo de fondo** (mar, arrecifes, bancos de peces, buceadores) en lugar de fotos fijas.
 - En **Sobre nosotros → Quién hay detrás** hay un reproductor de vídeo y enlaces al Instagram de ImmerseBeyond y a un reel.
@@ -80,7 +87,7 @@ No abras los `.html` con doble clic: las rutas (`/assets/…`, `/espana`) necesi
 
 ## Pendiente de validar con el cliente antes de publicar
 
-1. **Vídeos:** ahora son vídeos libres de derechos de [Mixkit](https://mixkit.co/license/) enlazados desde su CDN. Lo ideal es sustituirlos por grabaciones propias de Román (y alojarlos en el repositorio o en un CDN propio). En «Quién hay detrás» conviene poner un vídeo suyo real.
+1. **Vídeos:** son grabaciones reales de buceo de [Pexels](https://www.pexels.com/license/) (uso comercial gratuito, sin atribución obligatoria), enlazadas desde su CDN y listadas en `PEXELS` dentro de `tools/build.py`. Todas pasan por el mismo etalonaje (CSS) y se funden con el fondo. Lo ideal sigue siendo sustituirlas por grabaciones propias de Román, alojadas en el repositorio o en un CDN propio.
 2. **Fotos:** las fotos propias de ImmerseBeyond se cargan desde el CDN actual de Hostinger (`assets.zyrosite.com`). Si se da de baja Hostinger hay que descargarlas y guardarlas en `assets/img/`. Las fotos de Unsplash son las mismas que usa la web actual.
 3. **Traducción al inglés:** revisarla con Román (sobre todo su historia personal en *About us*), por si quiere matizar algo.
 4. **Textos nuevos:** las secciones «Bucear en la Costa Brava», «Cómo es una salida» y las preguntas frecuentes de `/espana` son nuevas. Revisar que encajan con cómo trabaja Román. Añadir precios orientativos y nombres de puntos de inmersión si es posible.
